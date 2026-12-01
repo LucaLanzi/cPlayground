@@ -1,11 +1,27 @@
 #include <iostream>
 
-// Practice program to get better at C++
-
 using namespace std;
 
-int main(){
-	cout << "hello luca" << endl;
-	cout << "The sum of 2+2 is: " << 2 + 2 << endl;
+int processArgument(char* arg){
+	cout << "We have an argument" << endl;
+
+	char inputArg = *arg;
+	cout << "hi" << endl;
+	switch(inputArg){
+		case 'h':
+			cout << "Welcome to the help menu" << endl;
+		break;
+	}
 	return 0;
+}
+
+int main(int argc, char* argv[]){ //arguments into main
+	
+	if(argc > 1){
+		processArgument(argv[argc]);
+		return 0;
+	}
+
+	cout << "We have no argument" << endl;
+	return 1;
 }
